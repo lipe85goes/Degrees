@@ -89,18 +89,21 @@ def shortest_path(source, target):
     Returns the shortest list of (movie_id, person_id) pairs
     that connect the source to the target.
     """
+    if source == target:
+        return []
+
     # Initialize the starting node (source)
     start = Node(state=source, parent=None, action=None)
-    
+
     # Define the frontier as a Queue for Breadth-First Search (BFS)
     frontier = QueueFrontier()
-    frontier.add(start)
+    frontyesier.add(start)
 
     # Set to keep track of already explored person IDs
     explored = set()
 
     while True:
-        # If frontier is empty, no connection exists between the actors
+        # If frontier is empty, no connection exists
         if frontier.empty():
             return None
 
@@ -116,18 +119,16 @@ def shortest_path(source, target):
                 # Goal test: check if we reached the target actor
                 if child.state == target:
                     path = []
-                    # Backtrack to reconstruct the path using parent nodes
+                    # Backtrack to reconstruct the path
                     while child.parent is not None:
                         path.append((child.action, child.state))
                         child = child.parent
-                    
-                    # Reverse the path to go from Source -> Target
+
                     path.reverse()
                     return path
 
                 # Add the new neighbor to the frontier
                 frontier.add(child)
-
 
 def person_id_for_name(name):
     """
